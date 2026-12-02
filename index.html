@@ -27,33 +27,33 @@ body {
 .container {
   width: 100%;
   max-width: 430px;
-  background: rgba(255,255,255,0.92);
-  padding: 35px 25px;
+  background: rgba(255,255,255,0.94);
+  padding: 32px 24px;
   border-radius: 25px;
   text-align: center;
   box-shadow: 0 10px 35px rgba(180,70,120,0.15);
 }
 
 .heart {
-  font-size: 55px;
-  margin-bottom: 15px;
+  font-size: 50px;
+  margin-bottom: 18px;
 }
 
 h1 {
   color: #d94f88;
-  font-size: 27px;
+  font-size: 26px;
   margin-bottom: 18px;
 }
 
 p {
   font-size: 16px;
   line-height: 1.8;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 button {
   border: none;
-  padding: 13px 20px;
+  padding: 14px 18px;
   border-radius: 15px;
   background: #f8d0e1;
   color: #984466;
@@ -63,7 +63,7 @@ button {
 }
 
 button:hover {
-  transform: scale(1.04);
+  transform: scale(1.03);
   background: #f3b2cd;
 }
 
@@ -72,7 +72,7 @@ button:hover {
   background: #d94f88;
   color: white;
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .next:hover {
@@ -82,16 +82,29 @@ button:hover {
 .choices {
   display: grid;
   gap: 12px;
-  margin: 20px 0;
+  margin: 22px 0;
 }
 
 .choices button {
   width: 100%;
 }
 
-.choices button.selected {
-  background: #d94f88;
-  color: white;
+textarea {
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid #efb0ca;
+  border-radius: 15px;
+  padding: 14px;
+  resize: vertical;
+  outline: none;
+  background: #fff8fb;
+  color: #81415e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+textarea:focus {
+  border-color: #d94f88;
 }
 
 .footer {
@@ -100,8 +113,12 @@ button:hover {
   margin-top: 25px;
 }
 
-#formMaaf {
+.hidden {
   display: none;
+}
+
+#halamanAkhir p {
+  white-space: pre-line;
 }
 
 </style>
@@ -113,14 +130,14 @@ button:hover {
 
   <div class="heart">💗</div>
 
-  <!-- BAGIAN PESAN -->
+  <!-- HALAMAN PESAN AWAL -->
   <div id="bagianPesan">
 
-    <h1 id="judul">Alooo Liliii</h1>
+    <h1 id="judul">Alooo Liliii 💗</h1>
 
     <p id="pesan">
       Udahh ga nangis lagi kannn?
-      
+      Hehehe, sini cerita sama akuuu.
     </p>
 
     <button class="next" onclick="nextPesan()">
@@ -129,8 +146,8 @@ button:hover {
 
   </div>
 
-  <!-- BAGIAN PERMINTAAN MAAF -->
-  <div id="formMaaf">
+  <!-- HALAMAN PILIHAN MAAF -->
+  <div id="formMaaf" class="hidden">
 
     <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
 
@@ -144,16 +161,49 @@ button:hover {
 
     <div class="choices">
 
-      <button onclick="pilihMaaf(this, 'Iyaa, aku maafin kamu sayanggg 💗')">
+      <button onclick="masukCurhat()">
         Iyaa, aku maafin kamu sayanggg 💗
       </button>
 
+      <button onclick="halamanUdahan()">
+        UDAHAN 💗
+      </button>
 
     </div>
 
-    <button class="next" onclick="udahan()">
-      UDAHAN 💗
-    </button>
+  </div>
+
+  <!-- HALAMAN CURHAT -->
+  <div id="halamanCurhat" class="hidden">
+
+    <h1>Akuu mauu curhatt sedikitt yahh Liliii 🥺</h1>
+
+    <p>
+      Tapii inii cumann ceritaa ajaa,
+      jangann di ambill hati yahh sayangg.
+      Aku cuma mau menyampaikan apa yang selama ini
+      ada di pikiran dan hati aku.
+    </p>
+
+    <textarea id="isiCurhat"
+      placeholder="Curhatan kamu nanti kita masukkan di sini..."></textarea>
+
+    <p style="font-size:13px; margin-top:15px;">
+      Bacanya pelan-pelan yaa, Liliii 💗
+    </p>
+
+  </div>
+
+  <!-- HALAMAN UDAHAN -->
+  <div id="halamanAkhir" class="hidden">
+
+    <h1>Yahh yaudahh dehh 🥺</h1>
+
+    <p>
+yahh yaudahh dehh, makasihh yaa sayangg selama 1,5 bulan nyaa, akuu senengg bangett bisaa kenall kamuu, pernahh suka sama kamuu, makasihh jugaa pernahh bikin akuu bahagiaa, maaff bangett akuu gabisaa jadii orangg yangg kamuu inginin selamaa iniii makasihh sayangg semogaa kamuu selaluu ketemuu orangg baikk teruss,
+
+MAKASIHHH LILYYY 💗
+    </p>
 
   </div>
 
@@ -165,28 +215,23 @@ button:hover {
 
 <script>
 
-// PESAN-PESAN YANG BISA LU UBAH SENDIRI
+// PESAN AWAL
 const halaman = [
-
   {
     judul: "Alooo Liliii 💗",
-    pesan: "Udahh ga nangis lagi kannn? Hehehe,"
+    pesan: "Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."
   },
-
   {
     judul: "Liliii 🥺",
-    pesan: "Aku harap kamu baik-baik aja yaa."
+    pesan: "Aku harap kamu baik-baik aja yaa. Jangan lupa jaga diri kamu."
   },
-
   {
     judul: "Buat kamuuu 💌",
     pesan: "Ada sesuatu yang sebenernya mau aku sampein ke kamuuu."
   }
-
 ];
 
 let halamanSekarang = 0;
-let jawabanMaaf = "";
 
 function nextPesan() {
 
@@ -202,34 +247,29 @@ function nextPesan() {
 
   } else {
 
-    document.getElementById("bagianPesan").style.display = "none";
+    document.getElementById("bagianPesan").classList.add("hidden");
 
-    document.getElementById("formMaaf").style.display = "block";
+    document.getElementById("formMaaf").classList.remove("hidden");
 
   }
 
 }
 
-function pilihMaaf(button, jawaban) {
+// JIKA LILI MEMILIH MEMAAFKAN
+function masukCurhat() {
 
-  jawabanMaaf = jawaban;
+  document.getElementById("formMaaf").classList.add("hidden");
 
-  document.querySelectorAll(".choices button").forEach(btn => {
-    btn.classList.remove("selected");
-  });
-
-  button.classList.add("selected");
+  document.getElementById("halamanCurhat").classList.remove("hidden");
 
 }
 
-function udahan() {
+// JIKA LILI MEMILIH UDAHAN
+function halamanUdahan() {
 
-  if (jawabanMaaf === "") {
-    alert("Pilih jawabannya dulu yaa, Liliii 🥺");
-    return;
-  }
+  document.getElementById("formMaaf").classList.add("hidden");
 
-  alert("Jawaban Lili:\n" + jawabanMaaf);
+  document.getElementById("halamanAkhir").classList.remove("hidden");
 
 }
 
