@@ -1,0 +1,58 @@
+
+<div class="container">
+
+  <div class="heart">💗</div>
+
+  <h1 id="judul">Halooo Liliii</h1>
+
+  <p id="pesan">
+    Udahh ga nangis lagi kannn?
+    Hehehe, sini cerita sama akuuu.
+  </p>
+
+  <button class="send" onclick="nextPesan()">
+    NEXT 💌
+  </button>
+
+  <div class="footer">
+    Ada sesuatu yang mau aku sampein buat kamu 💗
+  </div>
+
+</div>
+
+<script>
+  const halaman = [
+    {
+      judul: "Halooo Liliii 💗",
+      pesan: "Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."
+    },
+    {
+      judul: "Liliii 🥺",
+      pesan: "Aku harap hari ini kamu baik-baik aja yaa. Jangan terlalu keras sama diri sendiri."
+    },
+    {
+      judul: "Buat kamuuu 💌",
+      pesan: "Kalau ada sesuatu yang mau kamu ceritain, aku mau dengerin kok."
+    },
+    {
+      judul: "Terakhirrr 💗",
+      pesan: "Jangan lupa bahagia yaa, Liliii. Kamu juga pantas dapet hal-hal baik."
+    }
+  ];
+
+  let halamanSekarang = 0;
+
+  function nextPesan() {
+    halamanSekarang++;
+
+    if (halamanSekarang >= halaman.length) {
+      halamanSekarang = 0;
+    }
+
+    document.getElementById("judul").textContent =
+      halaman[halamanSekarang].judul;
+
+    document.getElementById("pesan").textContent =
+      halaman[halamanSekarang].pesan;
+  }
+</script>
