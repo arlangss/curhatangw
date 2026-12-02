@@ -27,11 +27,21 @@ body {
 .container {
   width: 100%;
   max-width: 430px;
-  background: rgba(255,255,255,0.94);
+  background: rgba(255,255,255,0.95);
   padding: 32px 24px;
   border-radius: 25px;
   text-align: center;
   box-shadow: 0 10px 35px rgba(180,70,120,0.15);
+}
+
+.admin-label {
+  display: none;
+  background: #fff0c9;
+  color: #96621c;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-bottom: 18px;
 }
 
 .heart {
@@ -103,8 +113,8 @@ textarea {
   line-height: 1.7;
 }
 
-textarea:focus {
-  border-color: #d94f88;
+.hidden {
+  display: none !important;
 }
 
 .footer {
@@ -113,8 +123,18 @@ textarea:focus {
   margin-top: 25px;
 }
 
-.hidden {
+.admin-tools {
   display: none;
+  border-top: 1px solid #f3d6e3;
+  margin-top: 24px;
+  padding-top: 18px;
+}
+
+.admin-tools button {
+  width: 100%;
+  margin-top: 8px;
+  background: #fff0c9;
+  color: #96621c;
 }
 
 #halamanAkhir p {
@@ -128,9 +148,13 @@ textarea:focus {
 
 <div class="container">
 
+  <div class="admin-label" id="adminLabel">
+    🔧 MODE ADMIN — KHUSUS ARLAN
+  </div>
+
   <div class="heart">💗</div>
 
-  <!-- HALAMAN PESAN AWAL -->
+  <!-- PESAN AWAL -->
   <div id="bagianPesan">
 
     <h1 id="judul">Alooo Liliii 💗</h1>
@@ -146,7 +170,7 @@ textarea:focus {
 
   </div>
 
-  <!-- HALAMAN PILIHAN MAAF -->
+  <!-- PILIHAN -->
   <div id="formMaaf" class="hidden">
 
     <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
@@ -161,11 +185,11 @@ textarea:focus {
 
     <div class="choices">
 
-      <button onclick="masukCurhat()">
+      <button onclick="pilih('maafin')">
         Iyaa, aku maafin kamu sayanggg 💗
       </button>
 
-      <button onclick="halamanUdahan()">
+      <button onclick="pilih('udahan')">
         UDAHAN 💗
       </button>
 
@@ -186,7 +210,7 @@ textarea:focus {
     </p>
 
     <textarea id="isiCurhat"
-      placeholder="Curhatan kamu nanti kita masukkan di sini..."></textarea>
+      placeholder="Curhatan Arlan nanti akan kita masukkan di sini..."></textarea>
 
     <p style="font-size:13px; margin-top:15px;">
       Bacanya pelan-pelan yaa, Liliii 💗
@@ -207,6 +231,27 @@ MAKASIHHH LILYYY 💗
 
   </div>
 
+  <!-- TOMBOL KHUSUS ADMIN -->
+  <div class="admin-tools" id="adminTools">
+    <p><b>Panel pengujian Arlan 🔧</b></p>
+
+    <button onclick="tampilkan('bagianPesan')">
+      Ulang dari awal
+    </button>
+
+    <button onclick="tampilkan('formMaaf')">
+      Tes halaman pilihan
+    </button>
+
+    <button onclick="tampilkan('halamanCurhat')">
+      Tes halaman maafin
+    </button>
+
+    <button onclick="tampilkan('halamanAkhir')">
+      Tes halaman udahan
+    </button>
+  </div>
+
   <div class="footer">
     Dibuat dengan sedikit rasa sayang 💗
   </div>
@@ -214,6 +259,13 @@ MAKASIHHH LILYYY 💗
 </div>
 
 <script>
+
+// DETEKSI MODE ADMIN
+const params = new URLSearchParams(window.location.search);
+const isAdmin = params.get("mode") === "admin";
+
+// KUNCI PILIHAN LILI
+const STORAGE_KEY = "pilihan_lili_curhatan";
 
 // PESAN AWAL
 const halaman = [
@@ -233,6 +285,43 @@ const halaman = [
 
 let halamanSekarang = 0;
 
+const semuaHalaman = [
+  "bagianPesan",
+  "formMaaf",
+  "halamanCurhat",
+  "halamanAkhir"
+];
+
+function tampilkan(id) {
+  semuaHalaman.forEach(nama => {
+    document.getElementById(nama).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// MODE ADMIN
+if (isAdmin) {
+
+  document.getElementById("adminLabel").style.display = "block";
+  document.getElementById("adminTools").style.display = "block";
+
+} else {
+
+  // MODE LILI: CEK PILIHAN SEBELUMNYA
+  const pilihanTersimpan = localStorage.getItem(STORAGE_KEY);
+
+  if (pilihanTersimpan === "maafin") {
+    tampilkan("halamanCurhat");
+  }
+
+  if (pilihanTersimpan === "udahan") {
+    tampilkan("halamanAkhir");
+  }
+
+}
+
+// LANJUT PESAN
 function nextPesan() {
 
   halamanSekarang++;
@@ -247,29 +336,33 @@ function nextPesan() {
 
   } else {
 
-    document.getElementById("bagianPesan").classList.add("hidden");
-
-    document.getElementById("formMaaf").classList.remove("hidden");
+    tampilkan("formMaaf");
 
   }
 
 }
 
-// JIKA LILI MEMILIH MEMAAFKAN
-function masukCurhat() {
+// PILIHAN LILI
+function pilih(jawaban) {
 
-  document.getElementById("formMaaf").classList.add("hidden");
+  if (!isAdmin) {
 
-  document.getElementById("halamanCurhat").classList.remove("hidden");
+    // SIMPAN PILIHAN HANYA UNTUK LILI
+    if (localStorage.getItem(STORAGE_KEY)) {
+      return;
+    }
 
-}
+    localStorage.setItem(STORAGE_KEY, jawaban);
 
-// JIKA LILI MEMILIH UDAHAN
-function halamanUdahan() {
+  }
 
-  document.getElementById("formMaaf").classList.add("hidden");
+  if (jawaban === "maafin") {
+    tampilkan("halamanCurhat");
+  }
 
-  document.getElementById("halamanAkhir").classList.remove("hidden");
+  if (jawaban === "udahan") {
+    tampilkan("halamanAkhir");
+  }
 
 }
 
