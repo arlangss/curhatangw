@@ -42,6 +42,7 @@ button{
   color:white;
 }
 button:hover{opacity:.85}
+button:disabled{opacity:.55;cursor:not-allowed}
 .secondary{background:#f7d3e2;color:#984969}
 .hidden{display:none!important}
 .heart{font-size:43px;margin-bottom:8px}
@@ -82,7 +83,6 @@ input{
 <body>
 <div class="container">
 
-<!-- INTRO -->
 <section id="intro">
   <div class="heart">💗</div>
   <h1 id="introTitle">Alooo Liliii 💗</h1>
@@ -92,7 +92,6 @@ input{
   <button onclick="nextIntro()">NEXT 💌</button>
 </section>
 
-<!-- PILIHAN -->
 <section id="pilihan" class="hidden">
   <div class="heart">🥺</div>
   <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
@@ -103,17 +102,16 @@ input{
   </p>
   <h3>Kamu maafin aku nggak?</h3>
   <div class="choice">
-    <button onclick="pilih('maafin')">
+    <button id="btnMaafin" onclick="pilih('maafin')">
       Iyaa, aku maafin kamu sayanggg 💗
     </button>
-    <button class="secondary" onclick="pilih('udahan')">
+    <button id="btnUdahan" class="secondary" onclick="pilih('udahan')">
       UDAHAN 💗
     </button>
   </div>
   <p id="loadingText" class="small"></p>
 </section>
 
-<!-- CURHAT -->
 <section id="curhat" class="hidden">
   <div class="heart">💌</div>
   <h1>Akuu mauu curhatt sedikitt yahh Liliii 🥺</h1>
@@ -143,7 +141,6 @@ maaff yahh sayanggg,
 INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
 </section>
 
-<!-- GOODBYE -->
 <section id="goodbye" class="hidden">
   <div class="heart">💗</div>
   <h1>Untuk Lili 💗</h1>
@@ -157,7 +154,6 @@ INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
   </p>
 </section>
 
-<!-- ADMIN LOGIN -->
 <section id="adminLogin" class="hidden">
   <div class="heart">🔐</div>
   <h1>Dashboard Arlan</h1>
@@ -168,7 +164,6 @@ INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
   <p id="loginMessage" class="small"></p>
 </section>
 
-<!-- ADMIN DASHBOARD -->
 <section id="dashboard" class="hidden">
   <div class="heart">💗</div>
   <h1>Dashboard Arlan</h1>
@@ -204,7 +199,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-// KONFIGURASI FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyBhelwTKy5MYo-KvhCOqI8MXRS_xeMLmag",
   authDomain: "curhatan-gw.firebaseapp.com",
@@ -219,6 +213,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const ADMIN_UID = "naaqcXMTgca8dHPZRxpMiGpc3Ny1";
 const params = new URLSearchParams(location.search);
 const isAdmin = params.get("mode") === "admin";
 
@@ -233,11 +228,12 @@ function show(id){
   document.getElementById(id).classList.remove("hidden");
 }
 
-function message(id, text){
+function message(id,text){
   document.getElementById(id).textContent = text;
 }
 
 let introIndex = 0;
+
 const introData = [
   ["Alooo Liliii 💗","Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."],
   ["Liliii 🥺","Aku harap kamu baik-baik aja yaa. Jangan lupa jaga diri kamu."],
@@ -246,6 +242,7 @@ const introData = [
 
 window.nextIntro = function(){
   introIndex++;
+
   if(introIndex < introData.length){
     document.getElementById("introTitle").textContent = introData[introIndex][0];
     document.getElementById("introText").textContent = introData[introIndex][1];
@@ -254,42 +251,60 @@ window.nextIntro = function(){
   }
 };
 
+// PROSES PILIHAN LILI
 window.pilih = async function(choice){
   const loading = document.getElementById("loadingText");
-  loading.textContent = "Sebentar yaa... 💗";
+  const btnMaafin = document.getElementById("btnMaafin");
+  const btnUdahan = document.getElementById("btnUdahan");
+
+  btnMaafin.disabled = true;
+  btnUdahan.disabled = true;
+  loading.textContent = "Menyimpan pilihan kamu... 💗";
 
   try{
+    // Pastikan pengunjung sudah login anonim
     if(!auth.currentUser){
       await signInAnonymously(auth);
     }
 
     const user = auth.currentUser;
+
     if(!user || !user.isAnonymous){
       throw new Error("Identitas pengunjung belum tersedia.");
     }
 
     const responseRef = doc(db,"responses",user.uid);
+
+    // Periksa apakah sudah pernah memilih
     const existing = await getDoc(responseRef);
 
     if(existing.exists()){
+      loading.textContent = "Pilihan kamu sudah tersimpan 💗";
       show(existing.data().choice === "maafin" ? "curhat" : "goodbye");
       return;
     }
 
+    // Simpan pilihan ke Firestore
     await setDoc(responseRef,{
       choice: choice,
       createdAt: serverTimestamp()
     });
 
+    loading.textContent = "Pilihan berhasil disimpan 💗";
     show(choice === "maafin" ? "curhat" : "goodbye");
 
   }catch(error){
-    console.error(error);
+    console.error("Gagal menyimpan pilihan:",error);
+
     loading.textContent =
-      "Maaf, pilihan belum berhasil disimpan. Coba lagi ya.";
+      "Gagal menyimpan pilihan: " + error.message;
+
+    btnMaafin.disabled = false;
+    btnUdahan.disabled = false;
   }
 };
 
+// LOGIN ADMIN
 window.loginAdmin = async function(){
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
@@ -299,18 +314,20 @@ window.loginAdmin = async function(){
   try{
     const credential = await signInWithEmailAndPassword(auth,email,password);
 
-    if(credential.user.uid !== "naaqcXMTgca8dHPZRxpMiGpc3Ny1"){
+    if(credential.user.uid !== ADMIN_UID){
       await signOut(auth);
       throw new Error("Akun ini bukan admin yang terdaftar.");
     }
 
     show("dashboard");
     await loadResults();
+
   }catch(error){
     message("loginMessage","Login gagal: " + error.message);
   }
 };
 
+// AMBIL HASIL PILIHAN
 window.loadResults = async function(){
   const area = document.getElementById("resultList");
   area.textContent = "Memuat hasil...";
@@ -327,6 +344,7 @@ window.loadResults = async function(){
 
     snapshot.forEach(item=>{
       const data = item.data();
+
       const card = document.createElement("div");
       card.className = "admin-box";
 
@@ -347,14 +365,17 @@ window.loadResults = async function(){
 
   }catch(error){
     area.textContent = "Gagal mengambil hasil: " + error.message;
+    console.error(error);
   }
 };
 
+// LOGOUT ADMIN
 window.logoutAdmin = async function(){
   await signOut(auth);
   location.href = location.pathname;
 };
 
+// TOMBOL TES ADMIN
 window.testPage = function(page){
   show(page);
 };
@@ -367,6 +388,7 @@ async function start(){
   }
 
   try{
+    // Tunggu login anonim
     const result = await signInAnonymously(auth);
     const user = result.user;
 
@@ -380,9 +402,8 @@ async function start(){
     }
 
   }catch(error){
-    console.error(error);
+    console.error("Pemeriksaan awal gagal:",error);
     show("intro");
-    message("loadingText","Koneksi belum tersedia. Coba muat ulang halaman.");
   }
 }
 
