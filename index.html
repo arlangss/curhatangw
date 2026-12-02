@@ -26,9 +26,9 @@ body {
 
 .container {
   width: 100%;
-  max-width: 430px;
+  max-width: 450px;
   background: rgba(255,255,255,0.95);
-  padding: 32px 24px;
+  padding: 30px 24px;
   border-radius: 25px;
   text-align: center;
   box-shadow: 0 10px 35px rgba(180,70,120,0.15);
@@ -38,26 +38,26 @@ body {
   display: none;
   background: #fff0c9;
   color: #96621c;
-  padding: 8px;
+  padding: 9px;
   border-radius: 10px;
   font-size: 12px;
   margin-bottom: 18px;
 }
 
 .heart {
-  font-size: 50px;
+  font-size: 48px;
   margin-bottom: 18px;
 }
 
 h1 {
   color: #d94f88;
-  font-size: 26px;
+  font-size: 25px;
   margin-bottom: 18px;
 }
 
 p {
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 15px;
+  line-height: 1.9;
   margin-bottom: 20px;
 }
 
@@ -99,22 +99,28 @@ button:hover {
   width: 100%;
 }
 
-textarea {
-  width: 100%;
-  min-height: 180px;
-  border: 1px solid #efb0ca;
-  border-radius: 15px;
-  padding: 14px;
-  resize: vertical;
-  outline: none;
-  background: #fff8fb;
-  color: #81415e;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
 .hidden {
   display: none !important;
+}
+
+.curhatan {
+  text-align: left;
+  background: #fff8fb;
+  border: 1px solid #f5d5e3;
+  border-radius: 16px;
+  padding: 18px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.curhatan p {
+  line-height: 1.9;
+  margin-bottom: 18px;
+  white-space: pre-line;
+}
+
+.curhatan p:last-child {
+  margin-bottom: 0;
 }
 
 .footer {
@@ -170,7 +176,7 @@ textarea {
 
   </div>
 
-  <!-- PILIHAN -->
+  <!-- HALAMAN PILIHAN -->
   <div id="formMaaf" class="hidden">
 
     <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
@@ -209,12 +215,50 @@ textarea {
       ada di pikiran dan hati aku.
     </p>
 
-    <textarea id="isiCurhat"
-      placeholder="Curhatan Arlan nanti akan kita masukkan di sini..."></textarea>
+    <div class="curhatan">
 
-    <p style="font-size:13px; margin-top:15px;">
-      Bacanya pelan-pelan yaa, Liliii 💗
-    </p>
+      <p>
+Haii sayanggg, maafff yaahh udahh bikinn kamuu nangisss.
+Maaff bangett kaloo tadii kata kataa akuu ternyataa buatt kamuu sakitt hatiii.
+      </p>
+
+      <p>
+JuJurr akuu ga bermaksudd buatt nyaitinn hatii kamuu karnaa tadii akuu disituu nanyaa sama kamuu karnaa chatt akuu cumann di readd ihh parahh sii ituu.
+      </p>
+
+      <p>
+Nahh disituu akuu mikirr sengg kayakk kamuu lagii chatan sama siapa sihh sibuk bangett pass akuu bukaa ig ternyataa ig kamu on ehh kan sebelumnyaa yang kamuu ikuti cuman 88 teruss 89 teruss skrngg 90.
+      </p>
+
+      <p>
+Maaaf yahh akuu curigaa, akuu ga adaa niatann nyakitinn kamuu sayangg.
+      </p>
+
+      <p>
+Kaloo masalahh yang paketann akuu ga enakk sama keluargaa kamuu hihi, akuu tauu akuu salahh maaff yahh sayangg udahh ajak kamuu call tanpaa pernahh mikirinn kamuu.
+      </p>
+
+      <p>
+Benerr kataa ontyy kamuu, dann akuu punn setujuu kaloo kataa ontyy kamuu.
+      </p>
+
+      <p>
+Dann jugaa kenapaa harii inii gaa modd akuu masihh kepikirann sayanggg yang gabisaa akuu jelasinn.
+      </p>
+
+      <p>
+Akuuu mauu ceritaa semuaa ke kamuu tapii takutt kamuu keberatann, jadii akuu ceritaa semuaa ke ChatGPT.
+      </p>
+
+      <p>
+Maaff yahh sayanggg.
+      </p>
+
+      <p>
+INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH 💗
+      </p>
+
+    </div>
 
   </div>
 
@@ -224,18 +268,19 @@ textarea {
     <h1>Yahh yaudahh dehh 🥺</h1>
 
     <p>
-yahh yaudahh dehh, makasihh yaa sayangg selama 1,5 bulan nyaa, akuu senengg bangett bisaa kenall kamuu, pernahh suka sama kamuu, makasihh jugaa pernahh bikin akuu bahagiaa, maaff bangett akuu gabisaa jadii orangg yangg kamuu inginin selamaa iniii makasihh sayangg semogaa kamuu selaluu ketemuu orangg baikk teruss,
+yahh yaudahh dehh,makasihh yaa sayangg selama 1,5 bulan nyaa,akuu senengg bangett bisaa kenall kamuu,pernahh suka sama kamuu,makasihh jugaa pernahh bikin akuu bahagiaa,maaff bangett akuu gabisaa jadii orangg yangg kamuu inginin selamaa iniii makasihh sayangg semogaa kamuu selaluu ketemuu orangg baikk teruss,
 
 MAKASIHHH LILYYY 💗
     </p>
 
   </div>
 
-  <!-- TOMBOL KHUSUS ADMIN -->
+  <!-- PANEL ADMIN -->
   <div class="admin-tools" id="adminTools">
+
     <p><b>Panel pengujian Arlan 🔧</b></p>
 
-    <button onclick="tampilkan('bagianPesan')">
+    <button onclick="resetAdmin()">
       Ulang dari awal
     </button>
 
@@ -250,6 +295,7 @@ MAKASIHHH LILYYY 💗
     <button onclick="tampilkan('halamanAkhir')">
       Tes halaman udahan
     </button>
+
   </div>
 
   <div class="footer">
@@ -292,12 +338,15 @@ const semuaHalaman = [
   "halamanAkhir"
 ];
 
+// GANTI HALAMAN
 function tampilkan(id) {
+
   semuaHalaman.forEach(nama => {
     document.getElementById(nama).classList.add("hidden");
   });
 
   document.getElementById(id).classList.remove("hidden");
+
 }
 
 // MODE ADMIN
@@ -308,7 +357,7 @@ if (isAdmin) {
 
 } else {
 
-  // MODE LILI: CEK PILIHAN SEBELUMNYA
+  // CEK APAKAH LILI SUDAH MEMILIH
   const pilihanTersimpan = localStorage.getItem(STORAGE_KEY);
 
   if (pilihanTersimpan === "maafin") {
@@ -347,11 +396,12 @@ function pilih(jawaban) {
 
   if (!isAdmin) {
 
-    // SIMPAN PILIHAN HANYA UNTUK LILI
+    // JIKA SUDAH MEMILIH, TIDAK BOLEH MEMILIH LAGI
     if (localStorage.getItem(STORAGE_KEY)) {
       return;
     }
 
+    // SIMPAN PILIHAN
     localStorage.setItem(STORAGE_KEY, jawaban);
 
   }
@@ -363,6 +413,18 @@ function pilih(jawaban) {
   if (jawaban === "udahan") {
     tampilkan("halamanAkhir");
   }
+
+}
+
+// RESET KHUSUS ADMIN
+function resetAdmin() {
+
+  halamanSekarang = 0;
+
+  document.getElementById("judul").textContent = halaman[0].judul;
+  document.getElementById("pesan").textContent = halaman[0].pesan;
+
+  tampilkan("bagianPesan");
 
 }
 
