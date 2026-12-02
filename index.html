@@ -76,13 +76,13 @@ input{
   font-size:15px;
 }
 .small{font-size:12px;color:#a4778c}
-.status{font-weight:bold;color:#d84d85}
 </style>
 </head>
 
 <body>
 <div class="container">
 
+<!-- INTRO -->
 <section id="intro">
   <div class="heart">💗</div>
   <h1 id="introTitle">Alooo Liliii 💗</h1>
@@ -92,6 +92,7 @@ input{
   <button onclick="nextIntro()">NEXT 💌</button>
 </section>
 
+<!-- PILIHAN -->
 <section id="pilihan" class="hidden">
   <div class="heart">🥺</div>
   <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
@@ -112,6 +113,7 @@ input{
   <p id="loadingText" class="small"></p>
 </section>
 
+<!-- CURHAT -->
 <section id="curhat" class="hidden">
   <div class="heart">💌</div>
   <h1>Akuu mauu curhatt sedikitt yahh Liliii 🥺</h1>
@@ -141,6 +143,7 @@ maaff yahh sayanggg,
 INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
 </section>
 
+<!-- GOODBYE -->
 <section id="goodbye" class="hidden">
   <div class="heart">💗</div>
   <h1>Untuk Lili 💗</h1>
@@ -154,6 +157,7 @@ INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
   </p>
 </section>
 
+<!-- ADMIN LOGIN -->
 <section id="adminLogin" class="hidden">
   <div class="heart">🔐</div>
   <h1>Dashboard Arlan</h1>
@@ -164,6 +168,7 @@ INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
   <p id="loginMessage" class="small"></p>
 </section>
 
+<!-- ADMIN DASHBOARD -->
 <section id="dashboard" class="hidden">
   <div class="heart">💗</div>
   <h1>Dashboard Arlan</h1>
@@ -199,6 +204,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+// FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyBhelwTKy5MYo-KvhCOqI8MXRS_xeMLmag",
   authDomain: "curhatan-gw.firebaseapp.com",
@@ -214,17 +220,24 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const ADMIN_UID = "naaqcXMTgca8dHPZRxpMiGpc3Ny1";
+
 const params = new URLSearchParams(location.search);
 const isAdmin = params.get("mode") === "admin";
 
 const sections = [
-  "intro","pilihan","curhat","goodbye","adminLogin","dashboard"
+  "intro",
+  "pilihan",
+  "curhat",
+  "goodbye",
+  "adminLogin",
+  "dashboard"
 ];
 
 function show(id){
-  sections.forEach(x =>
-    document.getElementById(x).classList.add("hidden")
-  );
+  sections.forEach(x => {
+    document.getElementById(x).classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
 }
 
@@ -232,46 +245,80 @@ function message(id,text){
   document.getElementById(id).textContent = text;
 }
 
+// INTRO
 let introIndex = 0;
 
 const introData = [
-  ["Alooo Liliii 💗","Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."],
-  ["Liliii 🥺","Aku harap kamu baik-baik aja yaa. Jangan lupa jaga diri kamu."],
-  ["Buat kamuuu 💌","Ada sesuatu yang sebenernya mau aku sampein ke kamuuu."]
+  [
+    "Alooo Liliii 💗",
+    "Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."
+  ],
+  [
+    "Liliii 🥺",
+    "Aku harap kamu baik-baik aja yaa. Jangan lupa jaga diri kamu."
+  ],
+  [
+    "Buat kamuuu 💌",
+    "Ada sesuatu yang sebenernya mau aku sampein ke kamuuu."
+  ]
 ];
 
 window.nextIntro = function(){
   introIndex++;
 
   if(introIndex < introData.length){
-    document.getElementById("introTitle").textContent = introData[introIndex][0];
-    document.getElementById("introText").textContent = introData[introIndex][1];
+    document.getElementById("introTitle").textContent =
+      introData[introIndex][0];
+
+    document.getElementById("introText").textContent =
+      introData[introIndex][1];
   }else{
     show("pilihan");
   }
 };
 
-// PROSES PILIHAN LILI
+// MEMASTIKAN PENGUNJUNG LOGIN ANONIM
+async function ensureAnonymousUser(){
+  await auth.authStateReady();
+
+  let user = auth.currentUser;
+
+  if(user && user.isAnonymous){
+    return user;
+  }
+
+  // Jika ada sesi admin atau sesi non-anonim,
+  // keluar dahulu sebelum membuat sesi anonim.
+  if(user){
+    await signOut(auth);
+  }
+
+  const credential = await signInAnonymously(auth);
+
+  if(!credential.user || !credential.user.isAnonymous){
+    throw new Error("Login anonim Firebase gagal.");
+  }
+
+  return credential.user;
+}
+
+// PILIHAN LILI
 window.pilih = async function(choice){
   const loading = document.getElementById("loadingText");
   const btnMaafin = document.getElementById("btnMaafin");
   const btnUdahan = document.getElementById("btnUdahan");
 
+  if(!["maafin","udahan"].includes(choice)){
+    return;
+  }
+
   btnMaafin.disabled = true;
   btnUdahan.disabled = true;
+
   loading.textContent = "Menyimpan pilihan kamu... 💗";
 
   try{
-    // Pastikan pengunjung sudah login anonim
-    if(!auth.currentUser){
-      await signInAnonymously(auth);
-    }
-
-    const user = auth.currentUser;
-
-    if(!user || !user.isAnonymous){
-      throw new Error("Identitas pengunjung belum tersedia.");
-    }
+    const user = await ensureAnonymousUser();
 
     const responseRef = doc(db,"responses",user.uid);
 
@@ -280,17 +327,24 @@ window.pilih = async function(choice){
 
     if(existing.exists()){
       loading.textContent = "Pilihan kamu sudah tersimpan 💗";
-      show(existing.data().choice === "maafin" ? "curhat" : "goodbye");
+
+      show(
+        existing.data().choice === "maafin"
+        ? "curhat"
+        : "goodbye"
+      );
+
       return;
     }
 
-    // Simpan pilihan ke Firestore
+    // Simpan pilihan ke Firebase
     await setDoc(responseRef,{
       choice: choice,
       createdAt: serverTimestamp()
     });
 
     loading.textContent = "Pilihan berhasil disimpan 💗";
+
     show(choice === "maafin" ? "curhat" : "goodbye");
 
   }catch(error){
@@ -306,13 +360,17 @@ window.pilih = async function(choice){
 
 // LOGIN ADMIN
 window.loginAdmin = async function(){
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
+  const email =
+    document.getElementById("adminEmail").value.trim();
+
+  const password =
+    document.getElementById("adminPassword").value;
 
   message("loginMessage","Sedang login...");
 
   try{
-    const credential = await signInWithEmailAndPassword(auth,email,password);
+    const credential =
+      await signInWithEmailAndPassword(auth,email,password);
 
     if(credential.user.uid !== ADMIN_UID){
       await signOut(auth);
@@ -323,17 +381,24 @@ window.loginAdmin = async function(){
     await loadResults();
 
   }catch(error){
-    message("loginMessage","Login gagal: " + error.message);
+    console.error("Login admin gagal:",error);
+
+    message(
+      "loginMessage",
+      "Login gagal: " + error.message
+    );
   }
 };
 
-// AMBIL HASIL PILIHAN
+// MELIHAT HASIL PILIHAN
 window.loadResults = async function(){
   const area = document.getElementById("resultList");
+
   area.textContent = "Memuat hasil...";
 
   try{
-    const snapshot = await getDocs(collection(db,"responses"));
+    const snapshot =
+      await getDocs(collection(db,"responses"));
 
     if(snapshot.empty){
       area.innerHTML = "<p>Belum ada pilihan dari Lili.</p>";
@@ -342,21 +407,24 @@ window.loadResults = async function(){
 
     area.innerHTML = "";
 
-    snapshot.forEach(item=>{
+    snapshot.forEach(item => {
       const data = item.data();
 
       const card = document.createElement("div");
       card.className = "admin-box";
 
       const title = document.createElement("strong");
+
       title.textContent =
         data.choice === "maafin"
         ? "Lili memilih: MAAFIN 💗"
         : "Lili memilih: UDAHAN 💗";
 
       const time = document.createElement("p");
+
       time.textContent = data.createdAt
-        ? "Waktu: " + data.createdAt.toDate().toLocaleString("id-ID")
+        ? "Waktu: " +
+          data.createdAt.toDate().toLocaleString("id-ID")
         : "Waktu: belum tersedia";
 
       card.append(title,time);
@@ -364,8 +432,10 @@ window.loadResults = async function(){
     });
 
   }catch(error){
-    area.textContent = "Gagal mengambil hasil: " + error.message;
-    console.error(error);
+    console.error("Gagal mengambil hasil:",error);
+
+    area.textContent =
+      "Gagal mengambil hasil: " + error.message;
   }
 };
 
@@ -375,12 +445,12 @@ window.logoutAdmin = async function(){
   location.href = location.pathname;
 };
 
-// TOMBOL TES ADMIN
+// TES HALAMAN DARI ADMIN
 window.testPage = function(page){
   show(page);
 };
 
-// PEMERIKSAAN AWAL
+// PEMERIKSAAN AWAL WEBSITE
 async function start(){
   if(isAdmin){
     show("adminLogin");
@@ -388,26 +458,36 @@ async function start(){
   }
 
   try{
-    // Tunggu login anonim
-    const result = await signInAnonymously(auth);
-    const user = result.user;
+    const user = await ensureAnonymousUser();
 
     const responseRef = doc(db,"responses",user.uid);
+
     const existing = await getDoc(responseRef);
 
     if(existing.exists()){
-      show(existing.data().choice === "maafin" ? "curhat" : "goodbye");
+      show(
+        existing.data().choice === "maafin"
+        ? "curhat"
+        : "goodbye"
+      );
     }else{
       show("intro");
     }
 
   }catch(error){
     console.error("Pemeriksaan awal gagal:",error);
+
     show("intro");
+
+    message(
+      "loadingText",
+      "Koneksi belum tersedia. Coba muat ulang halaman."
+    );
   }
 }
 
 start();
+
 </script>
 </body>
 </html>
