@@ -1,58 +1,239 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lili 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe0ec, #f7b9d1, #fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #81415e;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255,255,255,0.92);
+  padding: 35px 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(180,70,120,0.15);
+}
+
+.heart {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #d94f88;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+button {
+  border: none;
+  padding: 13px 20px;
+  border-radius: 15px;
+  background: #f8d0e1;
+  color: #984466;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.04);
+  background: #f3b2cd;
+}
+
+.next {
+  width: 100%;
+  background: #d94f88;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.next:hover {
+  background: #bd3c73;
+}
+
+.choices {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.choices button {
+  width: 100%;
+}
+
+.choices button.selected {
+  background: #d94f88;
+  color: white;
+}
+
+.footer {
+  font-size: 12px;
+  color: #bd83a0;
+  margin-top: 25px;
+}
+
+#formMaaf {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
 <div class="container">
 
   <div class="heart">💗</div>
 
-  <h1 id="judul">Halooo Liliii</h1>
+  <!-- BAGIAN PESAN -->
+  <div id="bagianPesan">
 
-  <p id="pesan">
-    Udahh ga nangis lagi kannn?
-    Hehehe, sini cerita sama akuuu.
-  </p>
+    <h1 id="judul">Alooo Liliii</h1>
 
-  <button class="send" onclick="nextPesan()">
-    NEXT 💌
-  </button>
+    <p id="pesan">
+      Udahh ga nangis lagi kannn?
+      
+    </p>
+
+    <button class="next" onclick="nextPesan()">
+      NEXT 💌
+    </button>
+
+  </div>
+
+  <!-- BAGIAN PERMINTAAN MAAF -->
+  <div id="formMaaf">
+
+    <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
+
+    <p>
+      Aku mau minta maaf kalau selama ini ada sikap
+      atau perkataanku yang bikin kamu sedih.
+      Aku nggak bermaksud buat nyakitin kamu.
+    </p>
+
+    <p><b>Kamu maafin aku nggak?</b></p>
+
+    <div class="choices">
+
+      <button onclick="pilihMaaf(this, 'Iyaa, aku maafin kamu sayanggg 💗')">
+        Iyaa, aku maafin kamu sayanggg 💗
+      </button>
+
+
+    </div>
+
+    <button class="next" onclick="udahan()">
+      UDAHAN 💗
+    </button>
+
+  </div>
 
   <div class="footer">
-    Ada sesuatu yang mau aku sampein buat kamu 💗
+    Dibuat dengan sedikit rasa sayang 💗
   </div>
 
 </div>
 
 <script>
-  const halaman = [
-    {
-      judul: "Halooo Liliii 💗",
-      pesan: "Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."
-    },
-    {
-      judul: "Liliii 🥺",
-      pesan: "Aku harap hari ini kamu baik-baik aja yaa. Jangan terlalu keras sama diri sendiri."
-    },
-    {
-      judul: "Buat kamuuu 💌",
-      pesan: "Kalau ada sesuatu yang mau kamu ceritain, aku mau dengerin kok."
-    },
-    {
-      judul: "Terakhirrr 💗",
-      pesan: "Jangan lupa bahagia yaa, Liliii. Kamu juga pantas dapet hal-hal baik."
-    }
-  ];
 
-  let halamanSekarang = 0;
+// PESAN-PESAN YANG BISA LU UBAH SENDIRI
+const halaman = [
 
-  function nextPesan() {
-    halamanSekarang++;
+  {
+    judul: "Alooo Liliii 💗",
+    pesan: "Udahh ga nangis lagi kannn? Hehehe,"
+  },
 
-    if (halamanSekarang >= halaman.length) {
-      halamanSekarang = 0;
-    }
+  {
+    judul: "Liliii 🥺",
+    pesan: "Aku harap kamu baik-baik aja yaa."
+  },
+
+  {
+    judul: "Buat kamuuu 💌",
+    pesan: "Ada sesuatu yang sebenernya mau aku sampein ke kamuuu."
+  }
+
+];
+
+let halamanSekarang = 0;
+let jawabanMaaf = "";
+
+function nextPesan() {
+
+  halamanSekarang++;
+
+  if (halamanSekarang < halaman.length) {
 
     document.getElementById("judul").textContent =
       halaman[halamanSekarang].judul;
 
     document.getElementById("pesan").textContent =
       halaman[halamanSekarang].pesan;
+
+  } else {
+
+    document.getElementById("bagianPesan").style.display = "none";
+
+    document.getElementById("formMaaf").style.display = "block";
+
   }
+
+}
+
+function pilihMaaf(button, jawaban) {
+
+  jawabanMaaf = jawaban;
+
+  document.querySelectorAll(".choices button").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+}
+
+function udahan() {
+
+  if (jawabanMaaf === "") {
+    alert("Pilih jawabannya dulu yaa, Liliii 🥺");
+    return;
+  }
+
+  alert("Jawaban Lili:\n" + jawabanMaaf);
+
+}
+
 </script>
+
+</body>
+</html>
