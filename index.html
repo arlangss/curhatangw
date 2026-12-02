@@ -4,431 +4,389 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Lili 💗</title>
+<title>Untuk Lili 💗</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#ffe1ee,#ffc4dc,#fff0f6);
+  color:#66364d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #ffe0ec, #f7b9d1, #fff0f5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  color: #81415e;
+.container{
+  width:100%;
+  max-width:520px;
+  background:#fff;
+  padding:28px 23px;
+  border-radius:25px;
+  box-shadow:0 12px 35px #c65b8730;
+  text-align:center;
 }
-
-.container {
-  width: 100%;
-  max-width: 450px;
-  background: rgba(255,255,255,0.95);
-  padding: 30px 24px;
-  border-radius: 25px;
-  text-align: center;
-  box-shadow: 0 10px 35px rgba(180,70,120,0.15);
+h1{color:#e75b91;font-size:27px}
+p{line-height:1.8;font-size:15px}
+button{
+  border:0;
+  border-radius:25px;
+  padding:13px 22px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:7px;
+  background:#ed72a5;
+  color:white;
 }
-
-.admin-label {
-  display: none;
-  background: #fff0c9;
-  color: #96621c;
-  padding: 9px;
-  border-radius: 10px;
-  font-size: 12px;
-  margin-bottom: 18px;
+button:hover{opacity:.85}
+.secondary{background:#f7d3e2;color:#984969}
+.hidden{display:none!important}
+.heart{font-size:43px;margin-bottom:8px}
+.choice{display:flex;flex-direction:column;gap:10px}
+.choice button{width:100%;margin:0}
+.curhatan{
+  text-align:left;
+  background:#fff4f8;
+  padding:17px;
+  border-radius:15px;
+  max-height:55vh;
+  overflow-y:auto;
+  line-height:1.8;
+  font-size:14px;
+  white-space:pre-wrap;
 }
-
-.heart {
-  font-size: 48px;
-  margin-bottom: 18px;
+.admin-box{
+  text-align:left;
+  background:#fff4f8;
+  padding:15px;
+  border-radius:15px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
 }
-
-h1 {
-  color: #d94f88;
-  font-size: 25px;
-  margin-bottom: 18px;
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #edb1ca;
+  border-radius:12px;
+  margin:7px 0;
+  font-size:15px;
 }
-
-p {
-  font-size: 15px;
-  line-height: 1.9;
-  margin-bottom: 20px;
-}
-
-button {
-  border: none;
-  padding: 14px 18px;
-  border-radius: 15px;
-  background: #f8d0e1;
-  color: #984466;
-  font-size: 15px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button:hover {
-  transform: scale(1.03);
-  background: #f3b2cd;
-}
-
-.next {
-  width: 100%;
-  background: #d94f88;
-  color: white;
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-.next:hover {
-  background: #bd3c73;
-}
-
-.choices {
-  display: grid;
-  gap: 12px;
-  margin: 22px 0;
-}
-
-.choices button {
-  width: 100%;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.curhatan {
-  text-align: left;
-  background: #fff8fb;
-  border: 1px solid #f5d5e3;
-  border-radius: 16px;
-  padding: 18px;
-  max-height: 60vh;
-  overflow-y: auto;
-}
-
-.curhatan p {
-  line-height: 1.9;
-  margin-bottom: 18px;
-  white-space: pre-line;
-}
-
-.curhatan p:last-child {
-  margin-bottom: 0;
-}
-
-.footer {
-  font-size: 12px;
-  color: #bd83a0;
-  margin-top: 25px;
-}
-
-.admin-tools {
-  display: none;
-  border-top: 1px solid #f3d6e3;
-  margin-top: 24px;
-  padding-top: 18px;
-}
-
-.admin-tools button {
-  width: 100%;
-  margin-top: 8px;
-  background: #fff0c9;
-  color: #96621c;
-}
-
-#halamanAkhir p {
-  white-space: pre-line;
-}
-
+.small{font-size:12px;color:#a4778c}
+.status{font-weight:bold;color:#d84d85}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <div class="admin-label" id="adminLabel">
-    🔧 MODE ADMIN — KHUSUS ARLAN
-  </div>
-
+<!-- INTRO -->
+<section id="intro">
   <div class="heart">💗</div>
+  <h1 id="introTitle">Alooo Liliii 💗</h1>
+  <p id="introText">
+    Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu.
+  </p>
+  <button onclick="nextIntro()">NEXT 💌</button>
+</section>
 
-  <!-- PESAN AWAL -->
-  <div id="bagianPesan">
-
-    <h1 id="judul">Alooo Liliii 💗</h1>
-
-    <p id="pesan">
-      Udahh ga nangis lagi kannn?
-      Hehehe, sini cerita sama akuuu.
-    </p>
-
-    <button class="next" onclick="nextPesan()">
-      NEXT 💌
+<!-- PILIHAN -->
+<section id="pilihan" class="hidden">
+  <div class="heart">🥺</div>
+  <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
+  <p>
+    Aku mau minta maaf kalau selama ini ada sikap atau
+    perkataanku yang bikin kamu sedih. Aku nggak bermaksud
+    buat nyakitin kamu.
+  </p>
+  <h3>Kamu maafin aku nggak?</h3>
+  <div class="choice">
+    <button onclick="pilih('maafin')">
+      Iyaa, aku maafin kamu sayanggg 💗
     </button>
-
-  </div>
-
-  <!-- HALAMAN PILIHAN -->
-  <div id="formMaaf" class="hidden">
-
-    <h1>Akuu mintaa maafff yahh sayangg 🥺</h1>
-
-    <p>
-      Aku mau minta maaf kalau selama ini ada sikap
-      atau perkataanku yang bikin kamu sedih.
-      Aku nggak bermaksud buat nyakitin kamu.
-    </p>
-
-    <p><b>Kamu maafin aku nggak?</b></p>
-
-    <div class="choices">
-
-      <button onclick="pilih('maafin')">
-        Iyaa, aku maafin kamu sayanggg 💗
-      </button>
-
-      <button onclick="pilih('udahan')">
-        UDAHAN 💗
-      </button>
-
-    </div>
-
-  </div>
-
-  <!-- HALAMAN CURHAT -->
-  <div id="halamanCurhat" class="hidden">
-
-    <h1>Akuu mauu curhatt sedikitt yahh Liliii 🥺</h1>
-
-    <p>
-      Tapii inii cumann ceritaa ajaa,
-      jangann di ambill hati yahh sayangg.
-      Aku cuma mau menyampaikan apa yang selama ini
-      ada di pikiran dan hati aku.
-    </p>
-
-    <div class="curhatan">
-
-      <p>
-Haii sayanggg, maafff yaahh udahh bikinn kamuu nangisss.
-Maaff bangett kaloo tadii kata kataa akuu ternyataa buatt kamuu sakitt hatiii.
-      </p>
-
-      <p>
-JuJurr akuu ga bermaksudd buatt nyaitinn hatii kamuu karnaa tadii akuu disituu nanyaa sama kamuu karnaa chatt akuu cumann di readd ihh parahh sii ituu.
-      </p>
-
-      <p>
-Nahh disituu akuu mikirr sengg kayakk kamuu lagii chatan sama siapa sihh sibuk bangett pass akuu bukaa ig ternyataa ig kamu on ehh kan sebelumnyaa yang kamuu ikuti cuman 88 teruss 89 teruss skrngg 90.
-      </p>
-
-      <p>
-Maaaf yahh akuu curigaa, akuu ga adaa niatann nyakitinn kamuu sayangg.
-      </p>
-
-      <p>
-Kaloo masalahh yang paketann akuu ga enakk sama keluargaa kamuu hihi, akuu tauu akuu salahh maaff yahh sayangg udahh ajak kamuu call tanpaa pernahh mikirinn kamuu.
-      </p>
-
-      <p>
-Benerr kataa ontyy kamuu, dann akuu punn setujuu kaloo kataa ontyy kamuu.
-      </p>
-
-      <p>
-Dann jugaa kenapaa harii inii gaa modd akuu masihh kepikirann sayanggg yang gabisaa akuu jelasinn.
-      </p>
-
-      <p>
-Akuuu mauu ceritaa semuaa ke kamuu tapii takutt kamuu keberatann, jadii akuu ceritaa semuaa ke ChatGPT.
-      </p>
-
-      <p>
-Maaff yahh sayanggg.
-      </p>
-
-      <p>
-INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH 💗
-      </p>
-
-    </div>
-
-  </div>
-
-  <!-- HALAMAN UDAHAN -->
-  <div id="halamanAkhir" class="hidden">
-
-    <h1>Yahh yaudahh dehh 🥺</h1>
-
-    <p>
-yahh yaudahh dehh,makasihh yaa sayangg selama 1,5 bulan nyaa,akuu senengg bangett bisaa kenall kamuu,pernahh suka sama kamuu,makasihh jugaa pernahh bikin akuu bahagiaa,maaff bangett akuu gabisaa jadii orangg yangg kamuu inginin selamaa iniii makasihh sayangg semogaa kamuu selaluu ketemuu orangg baikk teruss,
-
-MAKASIHHH LILYYY 💗
-    </p>
-
-  </div>
-
-  <!-- PANEL ADMIN -->
-  <div class="admin-tools" id="adminTools">
-
-    <p><b>Panel pengujian Arlan 🔧</b></p>
-
-    <button onclick="resetAdmin()">
-      Ulang dari awal
+    <button class="secondary" onclick="pilih('udahan')">
+      UDAHAN 💗
     </button>
-
-    <button onclick="tampilkan('formMaaf')">
-      Tes halaman pilihan
-    </button>
-
-    <button onclick="tampilkan('halamanCurhat')">
-      Tes halaman maafin
-    </button>
-
-    <button onclick="tampilkan('halamanAkhir')">
-      Tes halaman udahan
-    </button>
-
   </div>
+  <p id="loadingText" class="small"></p>
+</section>
 
-  <div class="footer">
-    Dibuat dengan sedikit rasa sayang 💗
-  </div>
+<!-- CURHAT -->
+<section id="curhat" class="hidden">
+  <div class="heart">💌</div>
+  <h1>Akuu mauu curhatt sedikitt yahh Liliii 🥺</h1>
+  <p>
+    Tapii inii cumann ceritaa ajaa, jangann di ambill hati yahh sayangg.
+    Aku cuma mau menyampaikan apa yang selama ini ada di pikiran dan hati aku.
+  </p>
+
+  <div class="curhatan">haii sayanggg maafff yaahh udahh bikinn kamuu nangisss,maaff bangett kaloo tadii kata kataa akuu ternyataa buatt kamuu sakitt hatiii,
+
+jujurr akuu ga bermaksudd buatt nyaitinn hatii kamuu karnaa tadii akuu disituu nanyaa sama kamuu karnaa chatt akuu cumann di readd ihh parahh sii ituu,
+
+nahh disituu akuu mikirr sengg kayakk kamuu lagii chatan sama siapa sihh sibuk bangett pass akuu bukaa ig ternyataa ig kamu on ehh kan sebelumnyaa yang kamuu ikuti cuman 88 teruss 89 teruss skrngg 90,
+
+maaaf yahh akuu curigaa,akuu ga adaa niatann nyakitinn kamuu sayangg,
+
+kaloo masalahh yang paketann akuu ga enakk sama keluargaa kamuu hihi,akuu tauu akuu salahh maaff yahh sayangg udahh ajak kamuu call tanpaa pernahh mikirinn kamuu,
+
+benerr kataa ontyy kamuu,dann akuu punn setujuu kaloo kataa ontyy kamuu,
+
+dann jugaa kenapaa harii inii gaa modd akuu masihh kepikirann sayanggg yang gabisaa akuu jelasinn,
+
+akuuu mauu ceritaa semuaa ke kamuu tapii takutt kamuu keberatann,jadii akuu ceritaa semuaa ke chatgpt,
+
+maaff yahh sayanggg,
+
+INGETT YAHH SAYANGG INII AKUU CUMANN CERITAA JADII JANGANN JADII MASALAHH</div>
+</section>
+
+<!-- GOODBYE -->
+<section id="goodbye" class="hidden">
+  <div class="heart">💗</div>
+  <h1>Untuk Lili 💗</h1>
+  <p>
+    yahh yaudahh dehh,makasihh yaa sayangg selama 1,5 bulan nyaa,
+    akuu senengg bangett bisaa kenall kamuu,pernahh suka sama kamuu,
+    makasihh jugaa pernahh bikin akuu bahagiaa,
+    maaff bangett akuu gabisaa jadii orangg yangg kamuu inginin selamaa iniii
+    makasihh sayangg semogaa kamuu selaluu ketemuu orangg baikk teruss,
+    MAKASIHHH LILYYY 💗
+  </p>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="hidden">
+  <div class="heart">🔐</div>
+  <h1>Dashboard Arlan</h1>
+  <p>Login untuk melihat pilihan Lili.</p>
+  <input id="adminEmail" type="email" placeholder="Email admin">
+  <input id="adminPassword" type="password" placeholder="Password admin">
+  <button onclick="loginAdmin()">LOGIN</button>
+  <p id="loginMessage" class="small"></p>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="dashboard" class="hidden">
+  <div class="heart">💗</div>
+  <h1>Dashboard Arlan</h1>
+  <p>Status pilihan Lili:</p>
+  <div id="resultList"></div>
+  <button onclick="loadResults()">REFRESH</button>
+  <button class="secondary" onclick="testPage('pilihan')">Tes pilihan</button>
+  <button class="secondary" onclick="testPage('curhat')">Tes curhat</button>
+  <button class="secondary" onclick="testPage('goodbye')">Tes udahan</button>
+  <button class="secondary" onclick="logoutAdmin()">LOGOUT</button>
+</section>
 
 </div>
 
-<script>
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
-// DETEKSI MODE ADMIN
-const params = new URLSearchParams(window.location.search);
+import {
+  getAuth,
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+// KONFIGURASI FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyBhelwTKy5MYo-KvhCOqI8MXRS_xeMLmag",
+  authDomain: "curhatan-gw.firebaseapp.com",
+  projectId: "curhatan-gw",
+  storageBucket: "curhatan-gw.firebasestorage.app",
+  messagingSenderId: "919496074028",
+  appId: "1:919496074028:web:9017e720a526fe5b4a4289",
+  measurementId: "G-FEWYM3MH5J"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const params = new URLSearchParams(location.search);
 const isAdmin = params.get("mode") === "admin";
 
-// KUNCI PILIHAN LILI
-const STORAGE_KEY = "pilihan_lili_curhatan";
-
-// PESAN AWAL
-const halaman = [
-  {
-    judul: "Alooo Liliii 💗",
-    pesan: "Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."
-  },
-  {
-    judul: "Liliii 🥺",
-    pesan: "Aku harap kamu baik-baik aja yaa. Jangan lupa jaga diri kamu."
-  },
-  {
-    judul: "Buat kamuuu 💌",
-    pesan: "Ada sesuatu yang sebenernya mau aku sampein ke kamuuu."
-  }
+const sections = [
+  "intro","pilihan","curhat","goodbye","adminLogin","dashboard"
 ];
 
-let halamanSekarang = 0;
-
-const semuaHalaman = [
-  "bagianPesan",
-  "formMaaf",
-  "halamanCurhat",
-  "halamanAkhir"
-];
-
-// GANTI HALAMAN
-function tampilkan(id) {
-
-  semuaHalaman.forEach(nama => {
-    document.getElementById(nama).classList.add("hidden");
-  });
-
+function show(id){
+  sections.forEach(x =>
+    document.getElementById(x).classList.add("hidden")
+  );
   document.getElementById(id).classList.remove("hidden");
-
 }
 
-// MODE ADMIN
-if (isAdmin) {
-
-  document.getElementById("adminLabel").style.display = "block";
-  document.getElementById("adminTools").style.display = "block";
-
-} else {
-
-  // CEK APAKAH LILI SUDAH MEMILIH
-  const pilihanTersimpan = localStorage.getItem(STORAGE_KEY);
-
-  if (pilihanTersimpan === "maafin") {
-    tampilkan("halamanCurhat");
-  }
-
-  if (pilihanTersimpan === "udahan") {
-    tampilkan("halamanAkhir");
-  }
-
+function message(id, text){
+  document.getElementById(id).textContent = text;
 }
 
-// LANJUT PESAN
-function nextPesan() {
+let introIndex = 0;
+const introData = [
+  ["Alooo Liliii 💗","Udahh ga nangis lagi kannn? Hehehe, sini cerita sama akuuu."],
+  ["Liliii 🥺","Aku harap kamu baik-baik aja yaa. Jangan lupa jaga diri kamu."],
+  ["Buat kamuuu 💌","Ada sesuatu yang sebenernya mau aku sampein ke kamuuu."]
+];
 
-  halamanSekarang++;
-
-  if (halamanSekarang < halaman.length) {
-
-    document.getElementById("judul").textContent =
-      halaman[halamanSekarang].judul;
-
-    document.getElementById("pesan").textContent =
-      halaman[halamanSekarang].pesan;
-
-  } else {
-
-    tampilkan("formMaaf");
-
+window.nextIntro = function(){
+  introIndex++;
+  if(introIndex < introData.length){
+    document.getElementById("introTitle").textContent = introData[introIndex][0];
+    document.getElementById("introText").textContent = introData[introIndex][1];
+  }else{
+    show("pilihan");
   }
+};
 
-}
+window.pilih = async function(choice){
+  const loading = document.getElementById("loadingText");
+  loading.textContent = "Sebentar yaa... 💗";
 
-// PILIHAN LILI
-function pilih(jawaban) {
+  try{
+    if(!auth.currentUser){
+      await signInAnonymously(auth);
+    }
 
-  if (!isAdmin) {
+    const user = auth.currentUser;
+    if(!user || !user.isAnonymous){
+      throw new Error("Identitas pengunjung belum tersedia.");
+    }
 
-    // JIKA SUDAH MEMILIH, TIDAK BOLEH MEMILIH LAGI
-    if (localStorage.getItem(STORAGE_KEY)) {
+    const responseRef = doc(db,"responses",user.uid);
+    const existing = await getDoc(responseRef);
+
+    if(existing.exists()){
+      show(existing.data().choice === "maafin" ? "curhat" : "goodbye");
       return;
     }
 
-    // SIMPAN PILIHAN
-    localStorage.setItem(STORAGE_KEY, jawaban);
+    await setDoc(responseRef,{
+      choice: choice,
+      createdAt: serverTimestamp()
+    });
 
+    show(choice === "maafin" ? "curhat" : "goodbye");
+
+  }catch(error){
+    console.error(error);
+    loading.textContent =
+      "Maaf, pilihan belum berhasil disimpan. Coba lagi ya.";
+  }
+};
+
+window.loginAdmin = async function(){
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  message("loginMessage","Sedang login...");
+
+  try{
+    const credential = await signInWithEmailAndPassword(auth,email,password);
+
+    if(credential.user.uid !== "naaqcXMTgca8dHPZRxpMiGpc3Ny1"){
+      await signOut(auth);
+      throw new Error("Akun ini bukan admin yang terdaftar.");
+    }
+
+    show("dashboard");
+    await loadResults();
+  }catch(error){
+    message("loginMessage","Login gagal: " + error.message);
+  }
+};
+
+window.loadResults = async function(){
+  const area = document.getElementById("resultList");
+  area.textContent = "Memuat hasil...";
+
+  try{
+    const snapshot = await getDocs(collection(db,"responses"));
+
+    if(snapshot.empty){
+      area.innerHTML = "<p>Belum ada pilihan dari Lili.</p>";
+      return;
+    }
+
+    area.innerHTML = "";
+
+    snapshot.forEach(item=>{
+      const data = item.data();
+      const card = document.createElement("div");
+      card.className = "admin-box";
+
+      const title = document.createElement("strong");
+      title.textContent =
+        data.choice === "maafin"
+        ? "Lili memilih: MAAFIN 💗"
+        : "Lili memilih: UDAHAN 💗";
+
+      const time = document.createElement("p");
+      time.textContent = data.createdAt
+        ? "Waktu: " + data.createdAt.toDate().toLocaleString("id-ID")
+        : "Waktu: belum tersedia";
+
+      card.append(title,time);
+      area.appendChild(card);
+    });
+
+  }catch(error){
+    area.textContent = "Gagal mengambil hasil: " + error.message;
+  }
+};
+
+window.logoutAdmin = async function(){
+  await signOut(auth);
+  location.href = location.pathname;
+};
+
+window.testPage = function(page){
+  show(page);
+};
+
+// PEMERIKSAAN AWAL
+async function start(){
+  if(isAdmin){
+    show("adminLogin");
+    return;
   }
 
-  if (jawaban === "maafin") {
-    tampilkan("halamanCurhat");
-  }
+  try{
+    const result = await signInAnonymously(auth);
+    const user = result.user;
 
-  if (jawaban === "udahan") {
-    tampilkan("halamanAkhir");
-  }
+    const responseRef = doc(db,"responses",user.uid);
+    const existing = await getDoc(responseRef);
 
+    if(existing.exists()){
+      show(existing.data().choice === "maafin" ? "curhat" : "goodbye");
+    }else{
+      show("intro");
+    }
+
+  }catch(error){
+    console.error(error);
+    show("intro");
+    message("loadingText","Koneksi belum tersedia. Coba muat ulang halaman.");
+  }
 }
 
-// RESET KHUSUS ADMIN
-function resetAdmin() {
-
-  halamanSekarang = 0;
-
-  document.getElementById("judul").textContent = halaman[0].judul;
-  document.getElementById("pesan").textContent = halaman[0].pesan;
-
-  tampilkan("bagianPesan");
-
-}
-
+start();
 </script>
-
 </body>
 </html>
